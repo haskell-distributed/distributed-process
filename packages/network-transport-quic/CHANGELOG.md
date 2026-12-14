@@ -1,3 +1,7 @@
+2026-12-13  Laurent P. René de Cotret <laurent.decotret@outlook.com> 0.2.1
+
+* Support for `quic-0.4` and `tls-2.7` (#501)
+
 2026-10-06  Laurent P. René de Cotret <laurent.decotret@outlook.com> 0.2.0
 
 * All the logical connections between two endpoints are now carried by a single QUIC connection (one stream
