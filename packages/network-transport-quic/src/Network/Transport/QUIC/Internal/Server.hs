@@ -100,7 +100,7 @@ forkServer socket creds errorHandler terminationHandler requestHandler = do
         )
   pure ServerHandle {serverThread = tid, serverStop = stopVar, serverFinished = finished, serverConnections = accepted}
 
--- | Accept the streams of a connection, handling each in its own thread.
+-- | Accept the streams of a connection, handling each in its own thread.;
 acceptStreams ::
   QUIC.Connection ->
   (SomeException -> IO ()) ->
@@ -111,7 +111,11 @@ acceptStreams conn errorHandler requestHandler = do
 
   let loop :: Int -> IO ()
       loop !n = do
-        stream <- QUIC.acceptStream conn
+        QUIC.acceptStreamWith conn (QUIC.waitServerStoppingSTM conn) >>= \case
+          Left () -> pure ()
+          Right stream -> accepted n stream
+
+      accepted !n stream = do
         mask_ $ do
           registered <- newEmptyMVar
           tid <- forkIOWithUnmask $ \unmask -> do
